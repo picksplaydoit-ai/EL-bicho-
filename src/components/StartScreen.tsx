@@ -1,12 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Trophy, Play, Info } from 'lucide-react';
+import { Trophy, Play, Info, User } from 'lucide-react';
 
 interface StartScreenProps {
-  onStart: () => void;
+  onStart: (name: string) => void;
 }
 
 export default function StartScreen({ onStart }: StartScreenProps) {
+  const [name, setName] = useState('');
+
+  const handleStart = () => {
+    onStart(name.trim() || 'Crack');
+  };
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen stadium-gradient px-4 text-center">
       <motion.div
@@ -27,21 +33,37 @@ export default function StartScreen({ onStart }: StartScreenProps) {
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.3 }}
-        className="max-w-md bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl p-8 mb-8"
+        className="max-w-md w-full bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl p-8 mb-8"
       >
-        <h2 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2">
-          <Info className="w-6 h-6 text-yellow-400" />
-          Instrucciones
+        <div className="mb-6">
+          <label className="block text-sm font-bold text-gray-300 uppercase tracking-widest mb-2 text-left px-2">
+            ¿Quién ayuda al Bicho hoy?
+          </label>
+          <div className="relative">
+            <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Tu nombre aquí..."
+              className="w-full bg-black/30 border border-white/20 rounded-2xl py-4 pl-12 pr-4 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all font-bold text-lg"
+            />
+          </div>
+        </div>
+
+        <h2 className="text-xl font-bold mb-4 flex items-center justify-center gap-2 text-yellow-400">
+          <Info className="w-5 h-5" />
+          Reglas del Juego
         </h2>
-        <ul className="text-left space-y-3 text-lg mb-8 text-gray-200">
+        <ul className="text-left space-y-2 text-base mb-8 text-gray-200">
           <li>⚽ Responde preguntas de termodinámica.</li>
           <li>🎯 Cada respuesta es un penal.</li>
-          <li>⚡ Tienes 20 segundos para elegir.</li>
-          <li>❤️ ¡Cuidado! Solo tienes 3 balones (vidas).</li>
+          <li>⚡ 20s (conceptual) / 2m (ejercicios).</li>
+          <li>❤️ Tienes 3 balones (vidas).</li>
         </ul>
 
         <button
-          onClick={onStart}
+          onClick={handleStart}
           className="w-full bg-red-600 hover:bg-red-500 text-white font-black py-4 px-8 rounded-full text-2xl flex items-center justify-center gap-3 transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(220,38,38,0.4)]"
         >
           <Play className="fill-current" />

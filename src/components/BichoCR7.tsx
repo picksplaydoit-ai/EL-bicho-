@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 
 interface CharacterProps {
   action: 'idle' | 'kick' | 'celebrate' | 'sad';
@@ -8,68 +8,102 @@ interface CharacterProps {
 export default function BichoCR7({ action }: CharacterProps) {
   // Simple stylized character using SVG/CSS
   return (
-    <div className="relative w-32 h-48 flex flex-col items-center">
-      {/* Celebration Text logic can go here if needed */}
-      {action === 'celebrate' && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="absolute -top-16 text-4xl font-black text-white italic drop-shadow-lg"
-        >
-          SIUUUUU!
-        </motion.div>
-      )}
+    <div className="relative w-40 h-56 flex flex-col items-center">
+      {/* Celebration Text */}
+      <AnimatePresence>
+        {action === 'celebrate' && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0, y: 0 }}
+            animate={{ opacity: 1, scale: [0, 1.5, 1], y: -100 }}
+            exit={{ opacity: 0 }}
+            className="absolute top-0 text-5xl font-black text-white italic drop-shadow-[0_0_15px_rgba(255,255,255,0.8)] z-50 pointer-events-none"
+          >
+            SIUUUUU!
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Head */}
+      {/* BIG HEAD (Cabezón style) */}
       <motion.div 
-        className="w-10 h-10 bg-[#ffdbac] rounded-full relative z-10"
-        animate={action === 'celebrate' ? { y: [0, -10, 0] } : {}}
+        className="w-24 h-24 bg-[#ffdbac] rounded-[2rem] relative z-20 shadow-xl border-b-4 border-black/10"
+        animate={
+          action === 'celebrate' ? { 
+            y: [0, -40, 0],
+            rotate: [0, 0, 180, 360] 
+          } : 
+          action === 'sad' ? { y: 10, rotate: 10 } :
+          { y: [0, -3, 0] }
+        }
+        transition={action === 'celebrate' ? { duration: 0.8 } : { repeat: Infinity, duration: 2 }}
       >
-        {/* Hair */}
-        <div className="absolute top-0 w-full h-4 bg-slate-900 rounded-t-full" />
+        {/* Hair - CR7 Signature Style */}
+        <div className="absolute top-0 w-full h-8 bg-slate-950 rounded-t-[2rem] overflow-hidden">
+             <div className="w-full h-2 bg-slate-800 mt-1 opacity-50" />
+        </div>
+        <div className="absolute -top-3 right-4 w-6 h-10 bg-slate-950 rounded-full rotate-45" />
+
+        {/* Brows for personality */}
+        <div className="absolute top-10 left-4 w-6 h-1 bg-slate-900 -rotate-12 rounded-full" />
+        <div className="absolute top-10 right-4 w-6 h-1 bg-slate-900 rotate-12 rounded-full" />
+
+        {/* Eyes */}
+        <div className="absolute top-12 left-6 w-3 h-3 bg-slate-900 rounded-full" />
+        <div className="absolute top-12 right-6 w-3 h-3 bg-slate-900 rounded-full" />
+        
+        {/* Mouth */}
+        <motion.div 
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 w-6 h-2 bg-red-900/40 rounded-full"
+          animate={action === 'celebrate' ? { scaleY: 4, height: 4 } : { scaleY: 1 }}
+        />
       </motion.div>
 
-      {/* Body / Shirt */}
+      {/* Body / Shirt (Smaller for emphasis on head) */}
       <motion.div 
-        className="w-16 h-20 bg-red-600 rounded-t-xl relative -mt-1 shadow-inner flex flex-col items-center justify-center"
-        animate={action === 'kick' ? { rotate: [-10, 20, 0] } : {}}
+        className="w-16 h-20 bg-red-600 rounded-t-lg relative -mt-4 shadow-inner flex flex-col items-center pt-2 z-10"
+        animate={
+          action === 'kick' ? { rotate: [0, -15, 30, 0], transition: { duration: 0.4 } } : 
+          action === 'celebrate' ? { y: [0, -40, 0], scale: [1, 1.1, 1] } : {}
+        }
       >
-        <span className="text-white text-xs font-bold leading-none">CR</span>
-        <span className="text-white text-lg font-bold leading-none">7</span>
+        <span className="text-white text-[10px] font-black leading-none opacity-80">BICHO</span>
+        <span className="text-white text-2xl font-black leading-none -mt-1 drop-shadow-md">7</span>
       </motion.div>
 
       {/* Arms */}
       <motion.div 
-        className="absolute left-4 top-12 w-4 h-12 bg-red-600 rounded-full origin-top -z-10"
+        className="absolute left-6 top-24 w-4 h-14 bg-red-600 rounded-full origin-top z-0"
         animate={
-          action === 'celebrate' ? { rotate: -150, x: -10 } : 
-          action === 'kick' ? { rotate: 45 } : {}
+          action === 'celebrate' ? { rotate: [-20, -160, -160], x: [-5, -15, -15], y: [0, -40, 0] } : 
+          action === 'kick' ? { rotate: 60 } : { rotate: 10 }
         }
       />
       <motion.div 
-        className="absolute right-4 top-12 w-4 h-12 bg-red-600 rounded-full origin-top -z-10"
+        className="absolute right-6 top-24 w-4 h-14 bg-red-600 rounded-full origin-top z-0"
         animate={
-          action === 'celebrate' ? { rotate: 150, x: 10 } : 
-          action === 'kick' ? { rotate: -45 } : {}
+          action === 'celebrate' ? { rotate: [20, 160, 160], x: [5, 15, 15], y: [0, -40, 0] } : 
+          action === 'kick' ? { rotate: -60 } : { rotate: -10 }
         }
       />
 
       {/* Legs */}
-      <div className="flex gap-4 -mt-1">
+      <div className="flex gap-4 -mt-2">
         <motion.div 
-          className="w-5 h-14 bg-white border-t-8 border-red-600 rounded-b-lg origin-top"
+          className="w-6 h-12 bg-white border-t-8 border-red-600 rounded-b-lg origin-top"
           animate={
-            action === 'kick' ? { rotate: [0, 60, -20] } : 
-            action === 'celebrate' ? { y: [0, -20, 0] } : {}
+            action === 'kick' ? { rotate: [0, 90, -10], transition: { duration: 0.4 } } : 
+            action === 'celebrate' ? { y: [0, -40, 0], rotate: [0, 0, 20] } : 
+            action === 'sad' ? { rotate: 15 } : {}
           }
-          transition={{ duration: 0.5 }}
         />
         <motion.div 
-          className="w-5 h-14 bg-white border-t-8 border-red-600 rounded-b-lg origin-top"
-          animate={action === 'celebrate' ? { y: [0, -20, 0] } : {}}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          className="w-6 h-12 bg-white border-t-8 border-red-600 rounded-b-lg origin-top"
+          animate={
+            action === 'celebrate' ? { y: [0, -40, 0], rotate: [0, 0, -20] } : 
+            action === 'sad' ? { rotate: -15 } : {}
+          }
         />
       </div>
     </div>
   );
 }
+

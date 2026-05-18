@@ -12,10 +12,12 @@ interface GameScreenProps {
 }
 
 export default function GameScreen({ questions, onGameOver, onGameWin }: GameScreenProps) {
+  const getInitialTime = (q: Question) => (q.type === 'numerical' ? 120 : 20);
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
-  const [timeLeft, setTimeLeft] = useState(20);
+  const [timeLeft, setTimeLeft] = useState(() => getInitialTime(questions[0]));
   const [gameState, setGameState] = useState<'thinking' | 'kicking' | 'result'>('thinking');
   const [result, setResult] = useState<'goal' | 'miss' | null>(null);
   const [lastSelected, setLastSelected] = useState<number | null>(null);
@@ -70,8 +72,9 @@ export default function GameScreen({ questions, onGameOver, onGameWin }: GameScr
       return;
     }
 
+    const nextQ = questions[currentIndex + 1];
     setCurrentIndex(prev => prev + 1);
-    setTimeLeft(20);
+    setTimeLeft(getInitialTime(nextQ));
     setGameState('thinking');
     setResult(null);
     setLastSelected(null);
@@ -172,8 +175,8 @@ export default function GameScreen({ questions, onGameOver, onGameWin }: GameScr
               className="absolute bottom-2 left-4 right-4 z-40 bg-white/10 backdrop-blur-xl border border-white/20 p-6 rounded-3xl shadow-2xl"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-16 h-16 rounded-full border-4 border-yellow-500 flex items-center justify-center text-2xl font-black shrink-0">
-                  {timeLeft}
+                <div className="w-20 h-16 rounded-full border-4 border-yellow-500 flex items-center justify-center text-2xl font-black shrink-0">
+                  {timeLeft > 60 ? `${Math.floor(timeLeft / 60)}:${(timeLeft % 60).toString().padStart(2, '0')}` : timeLeft}
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold leading-tight">
                   {currentQuestion.text}

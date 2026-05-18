@@ -1,0 +1,8 @@
+{
+  "name": "BichoCR7: Penales de Calor",
+  "description": "Un juego educativo de penales sobre transferencia de calor y termodinámica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

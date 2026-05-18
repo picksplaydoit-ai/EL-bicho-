@@ -14,7 +14,7 @@ export default function StartScreen({ onStart }: StartScreenProps) {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen stadium-gradient px-4 text-center">
+    <div className="flex flex-col items-center justify-start py-12 min-h-screen stadium-gradient px-4 text-center overflow-y-auto">
       <motion.div
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}

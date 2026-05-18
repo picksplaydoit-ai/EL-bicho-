@@ -35,7 +35,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-slate-900 overflow-hidden font-sans text-white">
+    <div className="min-h-screen w-full bg-slate-900 font-sans text-white">
       {gameState === 'start' && <StartScreen onStart={startGame} />}
       
       {gameState === 'game' && (

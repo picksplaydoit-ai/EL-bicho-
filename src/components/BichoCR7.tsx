@@ -29,12 +29,19 @@ export default function BichoCR7({ action }: CharacterProps) {
         animate={
           action === 'celebrate' ? { 
             y: [0, -40, 0],
-            rotate: [0, 0, 180, 360] 
+            rotate: [0, 360, 720] 
           } : 
-          action === 'sad' ? { y: 10, rotate: 10 } :
-          { y: [0, -3, 0] }
+          action === 'sad' ? { y: 10, rotate: [10, -10, 10] } :
+          { 
+            y: [0, -3, 0],
+            rotate: [-5, 5, -5] 
+          }
         }
-        transition={action === 'celebrate' ? { duration: 0.8 } : { repeat: Infinity, duration: 2 }}
+        transition={
+          action === 'celebrate' ? { duration: 1, ease: "easeOut" } : 
+          action === 'sad' ? { repeat: Infinity, duration: 1.5 } :
+          { repeat: Infinity, duration: 3, ease: "easeInOut" }
+        }
       >
         {/* Hair - CR7 Signature Style */}
         <div className="absolute top-0 w-full h-8 bg-slate-950 rounded-t-[2rem] overflow-hidden">
